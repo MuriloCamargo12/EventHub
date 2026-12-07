@@ -1,6 +1,6 @@
 const API_URL =
     typeof window === "undefined"
-        ? process.env.API_URL || "http://localhost:4000"
+        ? (process.env.API_URL || "http://localhost:4000").replace(/\/+$/, "")
         : "/api";
 
 export class ApiError extends Error {
